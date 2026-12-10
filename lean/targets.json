@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133424-BA9E-hofmann-a392003-rule-163-even-subsequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $m$, let\n$$B(m)=\\frac{7\\cdot 2^m-9+5(-1)^m}{6}.$$\nStart Wolfram’s elementary cellular automaton Rule 163 on $\\mathbb{Z}$ with only the cell at $0$ ON. Let $A(n)$ be the integer encoded by the cells at positions $-n,-n+1,\\ldots,n$ at time $n$, read from left to right in binary.\n\nIs it true that $B(2n)=A(n)$ for every integer $n\\ge 1$?",
+          "title": "Hofmann’s Rule 163 even-subsequence conjecture (OEIS A392003)",
+          "value": "The identity would identify the binary encoding of every positive-time Rule 163 row in its central window with the even-indexed terms of an explicit sequence."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，定义\n$$B(m)=\\frac{7\\cdot 2^m-9+5(-1)^m}{6}.$$\n在 $\\mathbb{Z}$ 上运行沃尔夫勒姆的初等元胞自动机规则 163，初始时仅位置 $0$ 的元胞为开启状态。把时刻 $n$ 的位置 $-n,-n+1,\\ldots,n$ 上的元胞状态从左到右读成二进制数，所得整数记为 $A(n)$。\n\n对每个整数 $n\\ge 1$，是否都有 $B(2n)=A(n)$？",
+          "title": "Hofmann 关于规则 163 的偶下标子数列猜想（OEIS A392003）",
+          "value": "该恒等式把规则 163 在每个正时刻的中央窗口的二进制编码，与一个显式数列的偶数下标项对应起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Karl-Heinz Hofmann"
+        ],
+        "locator": "A392003, FORMULA, first line (“Conjecture: a(2*n) = A266753(n).”). The sequence name gives the explicit formula, OFFSET is 1,2, and AUTHOR credits Karl-Heinz Hofmann on December 26, 2025.",
+        "path": "README.md",
+        "prior_credit": "The TrureTuring team formalized the complete positive-index identity as the first conjunct of D5.S3.StatisticalMechanics.CellularAutomata.Rule163EvenSubsequence.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "c0c2665f90bfdaca33b6d80e8285aaf5e2b13e6f",
+        "sha256": "13d8a2d37b02a2732f0f217e364d537162310c5625af610c89bdf9ee62e6b340"
+      },
+      "state": "preparing",
+      "target_digest": "9bc193c7cd4c446677a16a180aabe6df51d8e29f89ecf3db06b2d5e8c215c978"
+    }
+  }
 }
