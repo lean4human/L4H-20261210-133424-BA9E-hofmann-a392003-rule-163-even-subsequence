@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The eight possible neighbourhoods give indices zero through seven. The all-zero neighbourhood outputs one.",
+      "clause": "rule-and-neighbours",
+      "conclusion": "Nat.testBit returns the selected Boolean output with zero as the least significant bit index.",
+      "definitions": "The arguments are ordered left, center and right. Their Boolean values give the bit index 4l+2c+r.",
+      "dependencies": "This rule uses standard Boolean-to-natural conversion and the natural-number bit test.",
+      "hypotheses": "ON and OFF are encoded by one and zero. The fixed Wolfram rule number is decimal 163.",
+      "nonvacuity": "Each of the eight Boolean triples is a valid input with a defined Boolean output.",
+      "quantifiers": "At every successor time the same Boolean rule applies to each integer coordinate.",
+      "scope_and_credit": "A266753 specifies Wolfram Rule 163. Hofmann’s A392003 conjecture refers to the resulting sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative coordinates and sites outside the encoding window participate in the evolution with the same update.",
+      "clause": "single-seed-and-evolution",
+      "conclusion": "At time m+1 the cell at r uses the cells at r−1, r and r+1 from time m, in that order.",
+      "definitions": "At time zero a coordinate is ON exactly when it is zero. Each next row uses the three neighbouring values of the same previous row.",
+      "dependencies": "The step needs integer position arithmetic, Boolean states and recursion over natural-number time.",
+      "hypotheses": "The initial condition has exactly one ON site at coordinate zero. The local rule acts synchronously on the full lattice.",
+      "nonvacuity": "The initial condition supplies a value at every integer coordinate, and each successor update preserves totality.",
+      "quantifiers": "The row function applies at every natural time and integer coordinate. The target uses the fixed Rule 163.",
+      "scope_and_credit": "A266753 defines the single-seed evolution used by Hofmann. Lean instantiates the generic row helper with the fixed rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The position n has weight one. At time zero the encoding window consists of the single initially ON cell.",
+      "clause": "finite-binary-encoding",
+      "conclusion": "The natural-number sum represents the window from −n to n read left to right as a binary word.",
+      "definitions": "The digit at position n−j has weight 2^j. The leftmost cell at −n is the most significant digit.",
+      "dependencies": "The sum uses the frozen row, the bit rule, finite ranges and natural powers of two. Site subtraction uses the integers.",
+      "hypotheses": "The digits come from the single-seed Rule 163 row on the full lattice, with ON represented by one and OFF by zero.",
+      "nonvacuity": "The range contains 2n+1 elements, so every required digit occurs once and the window is always nonempty.",
+      "quantifiers": "At each natural time n the sum includes every exponent j from zero through 2n.",
+      "scope_and_credit": "The encoding matches A266753, which is the sequence on the right-hand side of Hofmann’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest relevant formula index is two. The definition is total at zero, which is outside the asserted index range.",
+      "clause": "positive-index-formula",
+      "conclusion": "The Lean expression reproduces the entire numerator and denominator printed in the A392003 NAME field.",
+      "definitions": "B divides the full expression 7 times two to the m, minus nine, plus five times the mth power of minus one, by six.",
+      "dependencies": "The formula uses rational powers with natural exponents and exact rational division as stated in the frozen assumptions.",
+      "hypotheses": "The exponent m is a natural number in Lean. The arithmetic and division of the formula take place in the rationals.",
+      "nonvacuity": "Six is nonzero over the rationals, and all even indices used by the target lie in the positive source domain.",
+      "quantifiers": "The formula is introduced for positive integer m and is used at m=2n with n at least one.",
+      "scope_and_credit": "The A392003 NAME field supplies this explicit formula. The archived OFFSET starts at one and the AUTHOR field credits Hofmann.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard admits n=1 and excludes n=0. A392003 begins at positive indices and the left side uses 2n.",
+      "clause": "universal-even-subsequence-equality",
+      "conclusion": "The positive proposition is B(2n)=A(n), matching the equality in the first FORMULA line of A392003.",
+      "definitions": "The left-hand value is the formula at index 2n and the right-hand value is the window at time n embedded into the rationals.",
+      "dependencies": "The proposition combines the two frozen sequence definitions with the natural-to-rational cast and rational equality.",
+      "hypotheses": "The guard requires n at least one. The update rule, full-lattice evolution, seed and readout are fixed through the definitions.",
+      "nonvacuity": "There are admissible indices starting at n=1, and both sequences have explicit values at every index used by the expression.",
+      "quantifiers": "The Lean equality is quantified over every natural n with 1 ≤ n, the same range as the positive integers in the frozen question.",
+      "scope_and_credit": "Hofmann is credited on the A392003 source entry. The first conjunct of the fixed TrureTuring declaration proves the same scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b717d93990d06be72efb7aba726c1580de5d83fa636c758f409d9167a3d6989f",
+  "repository": "lean4human/L4H-20261210-133424-BA9E-hofmann-a392003-rule-163-even-subsequence",
+  "reviewer_operation": "site-review-Dj0jiLgEDTxkV7Az8hvBBZnFEedihYysbFachMWIusE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A392003 NAME, OFFSET and first FORMULA line specify the requested equality, the formula and its index context. The source archive supplies the A266753 rule, initial seed and binary window conventions. The decoded English and Chinese fields preserve these conventions and the frozen Lean file makes each object explicit. The five anchored clauses cover the local rule, whole-lattice evolution, finite binary readout, rational formula and quantified equality.",
+  "source_digest": "13d8a2d37b02a2732f0f217e364d537162310c5625af610c89bdf9ee62e6b340",
+  "target_id": "proposition"
+}

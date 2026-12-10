@@ -24,6 +24,30 @@
           "value": "该恒等式把规则 163 在每个正时刻的中央窗口的二进制编码，与一个显式数列的偶数下标项对应起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Time one is admitted and time zero falls outside the equality. The encoding includes both endpoints, while the recursion also updates every exterior site.",
+        "correspondence": {
+          "conclusion": "The even term at 2n equals the central binary window at time n, with the natural readout embedded into the rationals.",
+          "correspondence": "The Lean definitions preserve the ordered neighbours, the full lattice, the encoding orientation, the exact division and the positive-index guard.",
+          "definitions": "Rule 163 evolves a single seed on the integer lattice, with a binary window of rightmost weight one for A266753. A392003 gives an exact quotient for its sequence.",
+          "hypotheses": "The universal equality uses n at least one. Only the origin is initially ON, and all cells update synchronously.",
+          "reviewer": "site-review-Dj0jiLgEDTxkV7Az8hvBBZnFEedihYysbFachMWIusE",
+          "scope": "The target is the Hofmann equality in A392003. The A266753 companion assertions have distinct source locators and the proof citation uses the first conjunct.",
+          "source_statement": "The A392003 first FORMULA line asks whether a(2*n) equals A266753(n). The NAME and OFFSET supply the formula and the positive index convention."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines its Rule 163 objects locally. The separate proof candidate cites the pinned Rule163EvenSubsequence.result first conjunct.",
+        "domains": "Time and place-value indices are natural numbers. Coordinates are integers and cell states are Boolean. The readout is a natural number and the asserted equality is rational.",
+        "evidence": {
+          "audit_sha256": "8f396f5970b51d514318f3a1d4412eff964e583cd49d33a8a48682ba6fbd5ca1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b717d93990d06be72efb7aba726c1580de5d83fa636c758f409d9167a3d6989f"
+        },
+        "nonvacuity": "The guard admits n=1. The fixed rule defines every row from the explicit seed, and the rational denominator six is nonzero.",
+        "preparer": "site-publication-c0c2665f90bfdaca33b6d80e8285aaf5e2b13e6f",
+        "reviewer": "site-review-Dj0jiLgEDTxkV7Az8hvBBZnFEedihYysbFachMWIusE",
+        "source_sha256": "13d8a2d37b02a2732f0f217e364d537162310c5625af610c89bdf9ee62e6b340",
+        "target_digest": "9bc193c7cd4c446677a16a180aabe6df51d8e29f89ecf3db06b2d5e8c215c978"
+      },
       "source": {
         "authors": [
           "Karl-Heinz Hofmann"
@@ -34,7 +58,7 @@
         "revision": "c0c2665f90bfdaca33b6d80e8285aaf5e2b13e6f",
         "sha256": "13d8a2d37b02a2732f0f217e364d537162310c5625af610c89bdf9ee62e6b340"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9bc193c7cd4c446677a16a180aabe6df51d8e29f89ecf3db06b2d5e8c215c978"
     }
   }
