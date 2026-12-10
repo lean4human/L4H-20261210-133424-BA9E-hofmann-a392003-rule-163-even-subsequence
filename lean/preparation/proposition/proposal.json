@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "ON and OFF are encoded by $1$ and $0$. Every cell of the integer lattice updates synchronously. For left, center and right bits $l,c,r$, the new bit is bit $4l+2c+r$ of $163$, counting from bit $0$ at the least significant end. In the finite encoding for $A(n)$, position $n$ has weight $1$. The formula for $B$ uses exact rational division.",
+      "id": "rule-and-neighbours",
+      "lean_fragment": "def rule163Cell (l c r : Bool) : Bool :=\n  Nat.testBit 163 (4 * l.toNat + 2 * c.toNat + r.toNat)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start Wolfram’s elementary cellular automaton Rule 163 on $\\mathbb{Z}$ with only the cell at $0$ ON. Let $A(n)$ be the integer encoded by the cells at positions $-n,-n+1,\\ldots,n$ at time $n$, read from left to right in binary.",
+      "id": "single-seed-and-evolution",
+      "lean_fragment": "def rule163Row (g : Bool → Bool → Bool → Bool) : ℕ → ℤ → Bool\n  | 0, r => decide (r = 0)\n  | m + 1, r => g (rule163Row g m (r - 1)) (rule163Row g m r) (rule163Row g m (r + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start Wolfram’s elementary cellular automaton Rule 163 on $\\mathbb{Z}$ with only the cell at $0$ ON. Let $A(n)$ be the integer encoded by the cells at positions $-n,-n+1,\\ldots,n$ at time $n$, read from left to right in binary.",
+      "id": "finite-binary-encoding",
+      "lean_fragment": "def rule163A266753 (n : ℕ) : ℕ :=\n  ∑ j ∈ range (2 * n + 1), (rule163Row rule163Cell n ((n : ℤ) - j)).toNat * 2 ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$, let\n$$B(m)=\\frac{7\\cdot 2^m-9+5(-1)^m}{6}.$$",
+      "id": "positive-index-formula",
+      "lean_fragment": "def rule163A392003 (m : ℕ) : ℚ :=\n  (7 * (2 : ℚ) ^ m - 9 + 5 * (-1 : ℚ) ^ m) / 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that $B(2n)=A(n)$ for every integer $n\\ge 1$?",
+      "id": "universal-even-subsequence-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → rule163A392003 (2 * n) = (rule163A266753 n : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c0c2665f90bfdaca33b6d80e8285aaf5e2b13e6f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the source equality using synchronous integer-lattice evolution, a centered binary window and exact rational arithmetic.",
+      "credit": "Karl-Heinz Hofmann is credited on OEIS A392003. A266753 records the automaton sequence, and TrureTuring supplies a formal proof at the cited revision.",
+      "motivation": "The identity relates the finite binary readout of every positive-time row of Rule 163 to the even terms of a sequence with an explicit formula.",
+      "statement": "For every positive integer $m$, let\n$$B(m)=\\frac{7\\cdot 2^m-9+5(-1)^m}{6}.$$\nStart Wolfram’s elementary cellular automaton Rule 163 on $\\mathbb{Z}$ with only the cell at $0$ ON. Let $A(n)$ be the integer encoded by the cells at positions $-n,-n+1,\\ldots,n$ at time $n$, read from left to right in binary.\n\nIs it true that $B(2n)=A(n)$ for every integer $n\\ge 1$?",
+      "title": "Hofmann’s Rule 163 even-subsequence conjecture (OEIS A392003)"
+    },
+    "zh": {
+      "contribution": "冻结目标用整数格上的同步演化、中央窗口的二进制读数和有理数精确运算表示原猜想。",
+      "credit": "OEIS A392003 署名 Karl-Heinz Hofmann。OEIS A266753 定义所用的自动机数列。固定版本的 TrureTuring 声明给出了形式化证明。",
+      "motivation": "该恒等式把规则 163 在每个正时刻的中央窗口二进制值，与一个显式数列的偶下标项联系起来。",
+      "statement": "对每个正整数 $m$，定义\n$$B(m)=\\frac{7\\cdot 2^m-9+5(-1)^m}{6}.$$\n在 $\\mathbb{Z}$ 上运行沃尔夫勒姆的初等元胞自动机规则 163，初始时仅位置 $0$ 的元胞为开启状态。把时刻 $n$ 的位置 $-n,-n+1,\\ldots,n$ 上的元胞状态从左到右读成二进制数，所得整数记为 $A(n)$。\n\n对每个整数 $n\\ge 1$，是否都有 $B(2n)=A(n)$？",
+      "title": "Hofmann 关于规则 163 的偶下标子数列猜想（OEIS A392003）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133424-BA9E-hofmann-a392003-rule-163-even-subsequence",
+  "review_scope": {
+    "boundary_cases": "Time one is admitted and time zero falls outside the equality. The encoding includes both endpoints, while the recursion also updates every exterior site.",
+    "correspondence": {
+      "conclusion": "The even term at 2n equals the central binary window at time n, with the natural readout embedded into the rationals.",
+      "correspondence": "The Lean definitions preserve the ordered neighbours, the full lattice, the encoding orientation, the exact division and the positive-index guard.",
+      "definitions": "Rule 163 evolves a single seed on the integer lattice, with a binary window of rightmost weight one for A266753. A392003 gives an exact quotient for its sequence.",
+      "hypotheses": "The universal equality uses n at least one. Only the origin is initially ON, and all cells update synchronously.",
+      "reviewer": "site-review-Dj0jiLgEDTxkV7Az8hvBBZnFEedihYysbFachMWIusE",
+      "scope": "The target is the Hofmann equality in A392003. The A266753 companion assertions have distinct source locators and the proof citation uses the first conjunct.",
+      "source_statement": "The A392003 first FORMULA line asks whether a(2*n) equals A266753(n). The NAME and OFFSET supply the formula and the positive index convention."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines its Rule 163 objects locally. The separate proof candidate cites the pinned Rule163EvenSubsequence.result first conjunct.",
+    "domains": "Time and place-value indices are natural numbers. Coordinates are integers and cell states are Boolean. The readout is a natural number and the asserted equality is rational.",
+    "nonvacuity": "The guard admits n=1. The fixed rule defines every row from the explicit seed, and the rational denominator six is nonzero.",
+    "preparer": "site-publication-c0c2665f90bfdaca33b6d80e8285aaf5e2b13e6f",
+    "reviewer": "site-review-Dj0jiLgEDTxkV7Az8hvBBZnFEedihYysbFachMWIusE",
+    "source_sha256": "13d8a2d37b02a2732f0f217e364d537162310c5625af610c89bdf9ee62e6b340",
+    "target_digest": "9bc193c7cd4c446677a16a180aabe6df51d8e29f89ecf3db06b2d5e8c215c978"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Karl-Heinz Hofmann"
+    ],
+    "locator": "A392003, FORMULA, first line (“Conjecture: a(2*n) = A266753(n).”). The sequence name gives the explicit formula, OFFSET is 1,2, and AUTHOR credits Karl-Heinz Hofmann on December 26, 2025.",
+    "path": "README.md",
+    "prior_credit": "The TrureTuring team formalized the complete positive-index identity as the first conjunct of D5.S3.StatisticalMechanics.CellularAutomata.Rule163EvenSubsequence.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "c0c2665f90bfdaca33b6d80e8285aaf5e2b13e6f",
+    "sha256": "13d8a2d37b02a2732f0f217e364d537162310c5625af610c89bdf9ee62e6b340"
+  },
+  "source_digest": "13d8a2d37b02a2732f0f217e364d537162310c5625af610c89bdf9ee62e6b340",
+  "sources": {
+    "README.md": {
+      "sha256": "13d8a2d37b02a2732f0f217e364d537162310c5625af610c89bdf9ee62e6b340"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- The output is bit 4*l + 2*c + r of 163. -/\ndef rule163Cell (l c r : Bool) : Bool :=\n  Nat.testBit 163 (4 * l.toNat + 2 * c.toNat + r.toNat)\n\n/-- Evolution from a single ON cell on the integer lattice. -/\ndef rule163Row (g : Bool → Bool → Bool → Bool) : ℕ → ℤ → Bool\n  | 0, r => decide (r = 0)\n  | m + 1, r => g (rule163Row g m (r - 1)) (rule163Row g m r) (rule163Row g m (r + 1))\n\n/-- A266753 reads the cells from -n through n, with the rightmost bit of weight 1. -/\ndef rule163A266753 (n : ℕ) : ℕ :=\n  ∑ j ∈ range (2 * n + 1), (rule163Row rule163Cell n ((n : ℤ) - j)).toNat * 2 ^ j\n\n/-- The explicit formula for A392003. -/\ndef rule163A392003 (m : ℕ) : ℚ :=\n  (7 * (2 : ℚ) ^ m - 9 + 5 * (-1 : ℚ) ^ m) / 6\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → rule163A392003 (2 * n) = (rule163A266753 n : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "9bc193c7cd4c446677a16a180aabe6df51d8e29f89ecf3db06b2d5e8c215c978"
+  },
+  "target_id": "proposition"
+}
